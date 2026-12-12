@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11101a">
+  <title>Teste sua API de IA</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Página inicial"><span class="brand-mark">✳</span><span>prompt<span class="brand-light">lab</span></span></a>
+      <span class="session-pill"><i></i> sessão local</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> PLAYGROUND DE API</div>
+      <h1>Teste sua IA,<br><em>do seu jeito.</em></h1>
+      <p>Conecte sua própria API, escolha um modelo e converse sem complicação.</p>
+    </section>
+
+    <section class="notice" aria-label="Aviso sobre custos">
+      <span class="notice-icon">!</span>
+      <p><strong>Atenção aos custos:</strong> cada envio pode ser cobrado pelo provedor. Use uma chave de API com limite de gastos. Assinatura do ChatGPT não inclui créditos de API.</p>
+    </section>
+
+    <section class="workspace" aria-label="Área de teste">
+      <aside class="settings panel">
+        <div class="section-heading"><span class="step">01</span><div><h2>Conexão</h2><p>Sua chave fica só nesta sessão</p></div></div>
+        <label for="provider">Provedor</label>
+        <div class="select-wrap"><select id="provider">
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic · Claude</option>
+          <option value="gemini">Google · Gemini</option>
+          <option value="custom">Personalizado · OpenAI compatível</option>
+        </select><span class="chevron">⌄</span></div>
+
+        <div id="base-url-wrap" class="field hidden">
+          <label for="base-url">URL base HTTPS</label>
+          <input id="base-url" type="url" inputmode="url" placeholder="https://api.exemplo.com/v1" autocomplete="url">
+          <small>Somente domínio público HTTPS na porta 443. A rota /chat/completions será acrescentada.</small>
+        </div>
+
+        <label for="api-key">Chave de API</label>
+        <div class="secret-wrap"><input id="api-key" type="password" placeholder="Cole sua chave aqui" autocomplete="off" spellcheck="false"><button id="toggle-key" class="reveal" type="button" aria-label="Mostrar chave">Mostrar</button></div>
+        <small class="field-help">Não é salva nem registrada. É enviada ao servidor somente para encaminhar cada mensagem.</small>
+
+        <div class="divider"></div>
+        <div class="section-heading compact"><span class="step">02</span><div><h2>Modelo</h2><p>Informe o identificador exato</p></div></div>
+        <label for="model">Nome do modelo</label>
+        <input id="model" type="text" placeholder="Ex.: gpt-4o-mini" autocomplete="off" maxlength="200">
+        <small id="model-hint" class="field-help">Escolha manualmente. Confirme o nome no painel do provedor.</small>
+
+        <label for="max-tokens" class="token-label"><span>Máximo de tokens de saída</span><span id="token-value" class="token-count">1024</span></label>
+        <input id="max-tokens" class="range" type="range" min="1" max="8192" value="1024">
+        <div class="range-labels"><span>1</span><span>8.192 máx.</span></div>
+        <input id="max-tokens-number" class="token-number" type="number" min="1" max="8192" value="1024" aria-label="Máximo de tokens de saída">
+
+        <div class="safe-note"><span>⌑</span><p><strong>Sem teste automático.</strong> Nenhuma chamada acontece até você enviar uma mensagem.</p></div>
+      </aside>
+
+      <section class="chat panel" aria-label="Conversa com o modelo">
+        <div class="chat-head"><div class="chat-title"><span class="chat-orb">✳</span><div><h2>Conversa</h2><p id="chat-subtitle">Pronta quando você estiver</p></div></div><button id="clear-chat" class="clear-button" type="button" title="Limpar histórico">Limpar</button></div>
+        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions text">
+          <div class="empty-state" id="empty-state"><div class="empty-orb">✳</div><h3>Uma conversa em branco</h3><p>Configure sua conexão e envie uma mensagem para começar.</p><span class="no-autosend">Nada será enviado sem sua ação.</span></div>
+        </div>
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="prompt">Sua mensagem</label>
+          <textarea id="prompt" rows="2" maxlength="12000" placeholder="Escreva sua mensagem…" required></textarea>
+          <div class="composer-bottom"><span class="composer-hint">Enter envia · Shift + Enter quebra linha</span><button class="send-button" type="submit"><span>Enviar</span><span class="send-arrow">↑</span></button></div>
+          <p class="send-disclaimer">O envio chama a API selecionada e pode gerar cobrança.</p>
+        </form>
+      </section>
+    </section>
+    <footer><span>Suas credenciais pertencem ao provedor de API que você escolher.</span><span>Não armazenamos histórico ou chave.</span></footer>
+  </main>
+</body>
+</html>
